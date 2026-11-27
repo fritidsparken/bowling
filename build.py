@@ -178,8 +178,8 @@ def home(base):
       <a class="minigolf-ribbon" href="{base}minigolf/" aria-labelledby="minigolf-title minigolf-status">
         <img src="{base}assets/minigolf.webp" alt="" width="1440" height="720" decoding="async">
         <span class="minigolf-ribbon-copy">
-          <strong id="minigolf-title">Minigolf {NEXT}</strong>
           <span id="minigolf-status">Öppnar snart</span>
+          <strong id="minigolf-title">Minigolf {NEXT}</strong>
         </span>
       </a>
       <div class="wrap hero-inner">
