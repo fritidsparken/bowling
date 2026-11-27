@@ -189,6 +189,22 @@ address { font-style: normal; }
 .hero-copy h1 { margin-top: 0.7rem; font-size: clamp(5.25rem, 10.25vw, 10rem); line-height: 0.88; letter-spacing: -0.07em; }
 .hero-copy > p { margin: 1.65rem 0 1.45rem; color: #fff2dc; font-size: clamp(1.02rem, 2vw, 1.33rem); }
 .hero-copy .button { min-height: 52px; padding-inline: 1.4rem; }
+.hero-copy .button--primary {
+  min-height: 57px;
+  min-width: 10.25rem;
+  font-size: 1.03rem;
+  box-shadow: 0 0 0 1px rgb(255 177 38 / 25%), 0 5px 18px rgb(0 0 0 / 24%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy .button--primary { animation: booking-glow 2.8s ease-in-out 3; }
+
+  @keyframes booking-glow {
+    0%, 100% { box-shadow: 0 0 0 1px rgb(255 177 38 / 25%), 0 5px 18px rgb(0 0 0 / 24%); }
+    45% { box-shadow: 0 0 0 6px rgb(255 177 38 / 25%), 0 0 24px rgb(255 177 38 / 24%); }
+  }
+}
+
 .quick-wrap { position: relative; z-index: 2; margin-top: -39px; }
 .quick-booking {
   display: grid;
@@ -416,6 +432,7 @@ address { font-style: normal; }
   .hero-copy h1 { font-size: clamp(4rem, 15.5vw, 6.5rem); }
   .hero-copy > p { margin-block: 1.1rem 1.15rem; }
   .hero-copy .button { min-height: 46px; padding-inline: 0.85rem; }
+  .hero-copy .button--primary { min-height: 52px; min-width: 8.75rem; }
   .quick-wrap { margin-top: -24px; }
   .quick-booking { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.42rem; padding: 0.6rem; }
   .quick-booking > p { grid-column: 1 / -1; padding: 0 0.35rem; font-size: 0.85rem; }
