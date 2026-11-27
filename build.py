@@ -173,18 +173,15 @@ def home(base):
         </a>'''
         for slug, name, description, _, image in ACTIONS
     )
-    return f'''<a class="minigolf-banner" href="{base}minigolf/" aria-labelledby="minigolf-title minigolf-status">
-      <img src="{base}assets/minigolf.webp" alt="" width="1440" height="720" decoding="async">
-      <div class="wrap minigolf-banner-copy">
-        <div>
-          <p id="minigolf-status">Öppnar snart</p>
-          <h2 id="minigolf-title">Minigolf</h2>
-        </div>
-        <span class="minigolf-banner-link">Läs mer {NEXT}</span>
-      </div>
-    </a>
-    <section class="home-hero">
+    return f'''<section class="home-hero">
       <div class="hero-media">{photo(base, "hero", priority=True)}</div>
+      <a class="minigolf-ribbon" href="{base}minigolf/" aria-labelledby="minigolf-title minigolf-status">
+        <img src="{base}assets/minigolf.webp" alt="" width="1440" height="720" decoding="async">
+        <span class="minigolf-ribbon-copy">
+          <strong id="minigolf-title">Minigolf {NEXT}</strong>
+          <span id="minigolf-status">Öppnar snart</span>
+        </span>
+      </a>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           {opening_status(base)}
