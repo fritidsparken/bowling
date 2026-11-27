@@ -175,11 +175,14 @@ def home(base):
     )
     return f'''<section class="home-hero">
       <div class="hero-media">{photo(base, "hero", priority=True)}</div>
-      <a class="minigolf-ribbon" href="{base}minigolf/" aria-labelledby="minigolf-title minigolf-status">
+      <a class="minigolf-banner" href="{base}minigolf/" aria-labelledby="minigolf-title minigolf-status">
         <img src="{base}assets/minigolf.webp" alt="" width="1440" height="720" decoding="async">
-        <span class="minigolf-ribbon-copy">
-          <span id="minigolf-status">Öppnar snart</span>
-          <strong id="minigolf-title">Minigolf {NEXT}</strong>
+        <span class="wrap minigolf-banner-inner">
+          <span class="minigolf-banner-copy">
+            <span id="minigolf-status">Öppnar snart</span>
+            <strong id="minigolf-title">Minigolf</strong>
+          </span>
+          <span class="minigolf-banner-link">Läs mer {NEXT}</span>
         </span>
       </a>
       <div class="wrap hero-inner">
