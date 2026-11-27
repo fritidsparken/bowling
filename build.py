@@ -161,7 +161,7 @@ def home(base):
       <div class="wrap hero-inner">
         <div class="hero-copy">
           {opening_status(base)}
-          <h1>Samla<br>gänget<span>.</span></h1>
+          <h1>Sumpans<br>Bowling</h1>
           <p>Bowling, dart och god mat mitt i Sundbyberg.</p>
           <div class="button-row">
             {link("Boka nu", base + "boka/")}

@@ -186,8 +186,7 @@ address { font-style: normal; }
 .opening.is-open .opening-dot { background: #a5d68b; }
 .opening--light { color: var(--muted); }
 .opening--light.is-open .opening-dot { background: #467341; }
-.hero-copy h1 { margin-top: 0.7rem; font-size: clamp(6rem, 11.7vw, 11.6rem); line-height: 0.82; letter-spacing: -0.078em; }
-.hero-copy h1 span { color: var(--amber); }
+.hero-copy h1 { margin-top: 0.7rem; font-size: clamp(5.25rem, 10.25vw, 10rem); line-height: 0.88; letter-spacing: -0.07em; }
 .hero-copy > p { margin: 1.65rem 0 1.45rem; color: #fff2dc; font-size: clamp(1.02rem, 2vw, 1.33rem); }
 .hero-copy .button { min-height: 52px; padding-inline: 1.4rem; }
 .quick-wrap { position: relative; z-index: 2; margin-top: -39px; }
@@ -398,7 +397,7 @@ address { font-style: normal; }
   .site-header[data-enhanced] .nav[data-open] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-header[data-enhanced] .nav a { padding-inline: 0.5rem; }
   .nav .nav-extra { display: block; }
-  .hero-copy h1 { font-size: clamp(5.6rem, 13vw, 8.8rem); }
+  .hero-copy h1 { font-size: clamp(4.65rem, 11.4vw, 8rem); }
   .food-media { left: 21%; }
 }
 
@@ -414,7 +413,7 @@ address { font-style: normal; }
     background: linear-gradient(0deg, #091c13 4%, rgb(9 28 19 / 95%) 20%, rgb(9 28 19 / 55%) 48%, rgb(9 28 19 / 6%) 77%);
   }
   .hero-inner { padding-block: 11rem 4.4rem; }
-  .hero-copy h1 { font-size: clamp(4.8rem, 17vw, 7.2rem); }
+  .hero-copy h1 { font-size: clamp(4rem, 15.5vw, 6.5rem); }
   .hero-copy > p { margin-block: 1.1rem 1.15rem; }
   .hero-copy .button { min-height: 46px; padding-inline: 0.85rem; }
   .quick-wrap { margin-top: -24px; }
