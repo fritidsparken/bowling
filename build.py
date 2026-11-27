@@ -27,6 +27,7 @@ PHOTO_ALTS = {
     "dart": "Två vänner spelar dart vid en klassisk darttavla",
     "kalas": "Barn firar födelsedag i en bowlinghall",
     "food": "Hamburgare med pommes i varmt ljus",
+    "minigolf": "Illustration av en minigolfbana med boll och putter",
 }
 ARROW = '<span class="external-arrow" aria-hidden="true"></span>'
 NEXT = '<span aria-hidden="true">→</span>'
@@ -192,6 +193,14 @@ def home(base):
         <a class="quick-link quick-link--more button--booking" href="{MERIQ}" data-open-booking aria-haspopup="dialog"><span>Alla bokningar</span>{ARROW}</a>
       </nav>
     </div>
+    <a class="wrap minigolf-banner" href="{base}minigolf/" aria-labelledby="minigolf-title minigolf-status">
+      <img src="{base}assets/minigolf.webp" alt="" width="1440" height="720" loading="lazy" decoding="async">
+      <div class="minigolf-banner-copy">
+        <p id="minigolf-status">Öppnar snart</p>
+        <h2 id="minigolf-title">Minigolf</h2>
+        <span class="minigolf-banner-link">Läs mer {NEXT}</span>
+      </div>
+    </a>
     <section class="activities section wrap" id="aktiviteter" aria-labelledby="activities-title">
       <div class="activities-intro">
         <div class="section-heading">
@@ -230,6 +239,13 @@ def home(base):
           {link("Tävlingsbowling", base + "tavlingsbowling/", "outline")}</div>
       </div>
     </section>'''
+
+
+def minigolf(base):
+    return page_intro(
+        base, "Minigolf", "Öppnar snart", "minigolf",
+        actions=link("Kontakta oss om minigolf", base + "kontakt/", "on-dark"),
+    )
 
 
 def page_intro(base, title, text, image=None, actions=""):
@@ -477,6 +493,7 @@ def build():
         ("", "Bowling, dart och event i Sundbyberg", "Boka bowling, dart, barnkalas och after work på Stationsgatan 1 i Sundbyberg.", home),
         ("bowling", "Bowling i Sundbyberg", "Boka en av tolv banor och se priser för bowling och discobowling.", bowling),
         ("dart", "Dart i Sundbyberg", "Boka självräknande dart i Sundbyberg och hitta dartligans resultat.", dart),
+        ("minigolf", "Minigolf", "Minigolf öppnar snart hos Sumpan Bowling.", minigolf),
         ("barnkalas", "Barnkalas i Sundbyberg", "Boka bowlingkalas med mat, dryck och glass och ladda ner ett inbjudningskort.", parties),
         ("paket", "Paket & event", "Hitta after work, företagsevent, lagfest, VIP-bowling och andra paket.", packages),
         ("meny", "Mat & dryck", "Se hela menyn med varmrätter, tilltugg och dryck.", menu),

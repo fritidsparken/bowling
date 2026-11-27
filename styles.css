@@ -333,6 +333,32 @@ address { font-style: normal; }
 .quick-link:not(.quick-link--more):hover { background: #34503b; border-color: #ffe2a4; }
 .quick-link--more span:last-child { color: var(--deep); }
 
+.minigolf-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(17rem, 31vw, 25rem);
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  overflow: hidden;
+  border: 1px solid #5d6747;
+  border-radius: 0.85rem;
+  background: var(--evergreen);
+  color: var(--cream);
+  text-decoration: none;
+}
+.minigolf-banner img, .minigolf-banner::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.minigolf-banner img { z-index: -2; object-fit: cover; object-position: 68% 61%; }
+.minigolf-banner::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(9 27 19 / 94%), rgb(9 27 19 / 64%) 43%, transparent 75%);
+}
+.minigolf-banner-copy { padding: clamp(1.25rem, 5vw, 4rem); }
+.minigolf-banner-copy p { margin-bottom: 0.45rem; color: var(--amber-hover); font-weight: 750; }
+.minigolf-banner-link { display: inline-flex; gap: 0.55em; margin-top: 0.75rem; font-weight: 700; }
+.minigolf-banner:is(:hover, :focus-visible) .minigolf-banner-link { text-decoration: underline; }
+
 .section { padding-block: clamp(3.2rem, 7vw, 7.2rem); }
 .section h2 + p, .section h3 + p { margin-top: 0.9rem; }
 .section :is(h2, h3) + :is(.card-grid, .button-row, .faq, .table-scroll, .price-list, .chips, .steps, .contact-form) { margin-top: 1.25rem; }
@@ -538,6 +564,8 @@ address { font-style: normal; }
   .quick-link { min-height: 46px; padding: 0.45rem 0.35rem; gap: 0.25rem; }
   .quick-link:not(.quick-link--more) { justify-content: center; }
   .quick-link--more { grid-column: 1 / -1; padding-inline: 0.65rem; }
+  .minigolf-banner { align-items: end; }
+  .minigolf-banner::after { background: linear-gradient(90deg, rgb(9 27 19 / 94%), rgb(9 27 19 / 58%) 50%, transparent 90%); }
   .activities-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr); gap: 0.4rem; }
   .section-heading p { font-size: 0.92rem; }
   .roll-scene { --ball-size: clamp(72px, 21vw, 145px); min-height: 136px; }
