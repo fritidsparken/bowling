@@ -84,7 +84,7 @@ def header(base, page):
           <a class="nav-extra" href="{SCORING}">Live Scoring {ARROW}</a>
         </nav>
         <div class="nav-actions">
-          {link("Boka nu", base + "boka/", "booking")}
+          {booking("Boka nu", "bowling")}
           <button type="button" class="menu-toggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="site-nav" hidden>
             <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Meny</span>
           </button>
@@ -101,7 +101,7 @@ def footer(base):
           <a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a>
           <div class="footer-social"><a href="https://www.instagram.com/sbgbowling/">Instagram {ARROW}</a>
             <a href="https://www.facebook.com/sbgbowling/">Facebook {ARROW}</a></div></div>
-        <div><h2>Hitta på sidan</h2><a href="{base}boka/">Alla bokningar</a>
+        <div><h2>Hitta på sidan</h2><a href="{BOOKING['bowling']}">Boka online {ARROW}</a>
           <a href="{base}kontakt/#oppettider">Öppettider</a><a href="{base}bowling-solna/">Bowling nära Solna</a>
           <a href="{base}tavlingsbowling/">Tävlingsbowling</a><a href="{SCORING}">Live Scoring {ARROW}</a></div>
       </div>
@@ -165,7 +165,7 @@ def home(base):
           <h1>Sumpans<br>Bowling</h1>
           <p>Bowling, dart och god mat mitt i Sundbyberg.</p>
           <div class="button-row">
-            {link("Boka nu", base + "boka/", "booking")}
+            {booking("Boka nu", "bowling")}
             {link("Se våra paket", base + "paket/", "on-dark")}
           </div>
         </div>
@@ -174,7 +174,7 @@ def home(base):
     <div class="wrap quick-wrap">
       <nav class="quick-booking" aria-label="Snabbbokning">
         <p>Boka direkt</p>{quick_links}
-        <a class="quick-link quick-link--more button--booking" href="{base}boka/"><span>Alla bokningar</span>{NEXT}</a>
+        <a class="quick-link quick-link--more button--booking" href="{BOOKING['bowling']}"><span>Alla bokningar</span>{ARROW}</a>
       </nav>
     </div>
     <section class="activities section wrap" id="aktiviteter" aria-labelledby="activities-title">
