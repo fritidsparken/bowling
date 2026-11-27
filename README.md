@@ -2,7 +2,7 @@
 
 [Öppna hemsidan via GitHub Pages](https://fritidsparken.github.io/bowling/)
 
-Testversion för en ny webbplats till Sumpan Bowling. De färdiga HTML-sidorna finns i repot och kan serveras som statiska filer. Bildmaterialet är genererade illustrationer.
+Testversion för en ny webbplats till Sumpan Bowling. De färdiga HTML-sidorna finns i repot och kan serveras som statiska filer. Logotypen och flikikonen kommer från [Sumpan Bowlings webbplats](https://www.sbgbowling.se/). Övriga bilder är genererade illustrationer.
 
 ## Testa på datorn
 

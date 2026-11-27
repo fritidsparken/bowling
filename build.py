@@ -59,8 +59,7 @@ def email_link(subject=""):
 
 def brand(base):
     return f'''<a class="brand" href="{base}" aria-label="Sumpan Bowling, startsida">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>SUMPAN<strong>BOWLING</strong></span>
+      <img src="{base}assets/sumpan-bowling-logo.webp" alt="" width="640" height="154">
     </a>'''
 
 
@@ -122,7 +121,7 @@ def document(page, title, description, body, *, css_version, script_version):
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#10271b">
   <title>{escape(title)} | Sumpan Bowling</title>
-  <link rel="icon" href="{base}assets/ball.webp" type="image/webp">
+  <link rel="icon" href="{base}assets/sumpan-bowling-icon.png" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="{base}styles.css?v={css_version}">
   <script defer src="{base}site.js?v={script_version}"></script>
 </head>
