@@ -2,7 +2,7 @@
 
 MERIQ = "https://reservations.meriq.com/sbgbowling/"
 BOOKING = {
-    "bowling": MERIQ,
+    "bowling": MERIQ + "?go=bowling",
     "dart": MERIQ + "index.asp?go=dart",
     "kalas": MERIQ + "index.asp?go=barnkalas",
     "torsdag": MERIQ + "index.asp?go=pybo",

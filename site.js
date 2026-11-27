@@ -33,6 +33,48 @@ const compactNav = window.matchMedia(
 compactNav.addEventListener("change", () => setMenu(false));
 window.matchMedia("(orientation: portrait)").addEventListener("change", () => setMenu(false));
 
+const bookingDialog = document.querySelector("[data-booking-dialog]");
+if (typeof bookingDialog?.showModal === "function") {
+  const bookingContent = bookingDialog.querySelector("[data-booking-content]");
+  const bookingTemplate = bookingDialog.querySelector("[data-booking-template]");
+  const bookingStatus = bookingDialog.querySelector("[data-booking-status]");
+  const bookingExternal = bookingDialog.querySelector("[data-booking-external]");
+  let bookingTrigger;
+  let bookingFrame;
+
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a[data-open-booking]");
+    if (!link || bookingDialog.open) return;
+
+    event.preventDefault();
+    bookingTrigger = link;
+    bookingExternal.href = link.href;
+    bookingStatus.hidden = false;
+    bookingDialog.showModal();
+
+    const frame = bookingTemplate.content.firstElementChild.cloneNode(true);
+    frame.src = link.href;
+    frame.addEventListener("load", () => {
+      if (bookingFrame === frame) bookingStatus.hidden = true;
+    }, { once: true });
+    bookingFrame = frame;
+    bookingContent.append(frame);
+  });
+
+  bookingDialog.addEventListener("click", (event) => {
+    if (event.target === bookingDialog) bookingDialog.close();
+  });
+
+  bookingDialog.addEventListener("close", () => {
+    bookingFrame?.remove();
+    bookingFrame = undefined;
+    bookingStatus.hidden = true;
+    bookingTrigger?.focus({ preventScroll: true });
+    bookingTrigger = undefined;
+  });
+}
+
 const openingLink = document.querySelector("[data-opening-status]");
 const schedule = openingLink?.dataset.openingStatus.split(",").map((range) => range.split("-"));
 const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];

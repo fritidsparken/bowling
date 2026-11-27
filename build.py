@@ -7,7 +7,7 @@ from urllib.parse import quote, urlencode
 
 from site_content import (
     BOOKING, BOWLING_PRICES, CLUBS, DART_FILES, DAVIDS_FILES, EMAIL, HOURS,
-    INVITATION, LANE_STATUS, MAP, MENU, OIL, PACKAGES, PARTIES, PHONE, SCORING,
+    INVITATION, LANE_STATUS, MAP, MENU, MERIQ, OIL, PACKAGES, PARTIES, PHONE, SCORING,
     SENIORS, TEL, YOUTUBE,
 )
 
@@ -32,8 +32,9 @@ ARROW = '<span class="external-arrow" aria-hidden="true"></span>'
 NEXT = '<span aria-hidden="true">→</span>'
 
 
-def link(label, href, style="primary", *, arrow=NEXT):
-    return f'<a class="button button--{style}" href="{escape(href, quote=True)}">{escape(label)} {arrow}</a>'
+def link(label, href, style="primary", *, arrow=NEXT, opens_booking=False):
+    extra = ' data-open-booking aria-haspopup="dialog"' if opens_booking else ""
+    return f'<a class="button button--{style}" href="{escape(href, quote=True)}"{extra}>{escape(label)} {arrow}</a>'
 
 
 def external(label, href, style="outline"):
@@ -41,7 +42,7 @@ def external(label, href, style="outline"):
 
 
 def booking(label, kind):
-    return external(label, BOOKING[kind], "booking")
+    return link(label, BOOKING[kind], "booking", arrow=ARROW, opens_booking=True)
 
 
 def photo(base, name, *, priority=False, lazy=True):
@@ -101,7 +102,7 @@ def footer(base):
           <a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a>
           <div class="footer-social"><a href="https://www.instagram.com/sbgbowling/">Instagram {ARROW}</a>
             <a href="https://www.facebook.com/sbgbowling/">Facebook {ARROW}</a></div></div>
-        <div><h2>Hitta på sidan</h2><a href="{BOOKING['bowling']}">Boka online {ARROW}</a>
+        <div><h2>Hitta på sidan</h2><a href="{BOOKING['bowling']}" data-open-booking aria-haspopup="dialog">Boka online {ARROW}</a>
           <a href="{base}kontakt/#oppettider">Öppettider</a><a href="{base}bowling-solna/">Bowling nära Solna</a>
           <a href="{base}tavlingsbowling/">Tävlingsbowling</a><a href="{SCORING}">Live Scoring {ARROW}</a></div>
       </div>
@@ -132,6 +133,21 @@ def document(page, title, description, body, *, css_version, script_version):
     {body}
   </main>
   {footer(base)}
+  <dialog class="booking-dialog" aria-labelledby="booking-title" data-booking-dialog>
+    <div class="booking-dialog__bar">
+      <h2 id="booking-title">Boka tid</h2>
+      <a href="{MERIQ}" target="_blank" rel="noopener" data-booking-external>Öppna i ny flik {ARROW}</a>
+      <form method="dialog">
+        <button type="submit" class="booking-dialog__close" aria-label="Stäng bokningen" autofocus>×</button>
+      </form>
+    </div>
+    <div class="booking-dialog__content" data-booking-content>
+      <p class="booking-dialog__status" role="status" data-booking-status hidden>Laddar bokningskalendern…</p>
+      <template data-booking-template>
+        <iframe class="booking-dialog__frame" title="Meriqs bokningskalender" data-booking-frame></iframe>
+      </template>
+    </div>
+  </dialog>
 </body>
 </html>
 '''
@@ -146,7 +162,7 @@ def opening_status(base, css_class=""):
 
 def home(base):
     quick_links = "".join(
-        f'<a class="quick-link button--booking" href="{BOOKING[kind]}"><span>{name}</span>{ARROW}</a>'
+        f'<a class="quick-link button--booking" href="{BOOKING[kind]}" data-open-booking aria-haspopup="dialog"><span>{name}</span>{ARROW}</a>'
         for _, name, _, kind, _ in ACTIONS
     )
     cards = "".join(
@@ -174,7 +190,7 @@ def home(base):
     <div class="wrap quick-wrap">
       <nav class="quick-booking" aria-label="Snabbbokning">
         <p>Boka direkt</p>{quick_links}
-        <a class="quick-link quick-link--more button--booking" href="{BOOKING['bowling']}"><span>Alla bokningar</span>{ARROW}</a>
+        <a class="quick-link quick-link--more button--booking" href="{MERIQ}" data-open-booking aria-haspopup="dialog"><span>Alla bokningar</span>{ARROW}</a>
       </nav>
     </div>
     <section class="activities section wrap" id="aktiviteter" aria-labelledby="activities-title">
