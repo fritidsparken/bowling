@@ -185,6 +185,14 @@ def home(base):
             {link("Se våra paket", base + "paket/", "on-dark")}
           </div>
         </div>
+        <a class="minigolf-banner" href="{base}minigolf/" aria-labelledby="minigolf-title minigolf-status">
+          <img src="{base}assets/minigolf.webp" alt="" width="1440" height="720" fetchpriority="low" decoding="async">
+          <div class="minigolf-banner-copy">
+            <p id="minigolf-status">Öppnar snart</p>
+            <h2 id="minigolf-title">Minigolf</h2>
+            <span class="minigolf-banner-link">Läs mer {NEXT}</span>
+          </div>
+        </a>
       </div>
     </section>
     <div class="wrap quick-wrap">
@@ -193,14 +201,6 @@ def home(base):
         <a class="quick-link quick-link--more button--booking" href="{MERIQ}" data-open-booking aria-haspopup="dialog"><span>Alla bokningar</span>{ARROW}</a>
       </nav>
     </div>
-    <a class="wrap minigolf-banner" href="{base}minigolf/" aria-labelledby="minigolf-title minigolf-status">
-      <img src="{base}assets/minigolf.webp" alt="" width="1440" height="720" loading="lazy" decoding="async">
-      <div class="minigolf-banner-copy">
-        <p id="minigolf-status">Öppnar snart</p>
-        <h2 id="minigolf-title">Minigolf</h2>
-        <span class="minigolf-banner-link">Läs mer {NEXT}</span>
-      </div>
-    </a>
     <section class="activities section wrap" id="aktiviteter" aria-labelledby="activities-title">
       <div class="activities-intro">
         <div class="section-heading">

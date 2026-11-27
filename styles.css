@@ -247,7 +247,13 @@ address { font-style: normal; }
     linear-gradient(90deg, #091c13 2%, rgb(9 28 19 / 95%) 16%, rgb(9 28 19 / 67%) 35%, rgb(9 28 19 / 12%) 66%, transparent 92%),
     linear-gradient(0deg, rgb(9 24 16 / 70%), transparent 28%);
 }
-.hero-inner { padding-block: 4.8rem 7rem; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding-block: 4.8rem 7rem;
+}
 .hero-copy { max-width: 580px; }
 .opening {
   display: inline-flex;
@@ -338,13 +344,15 @@ address { font-style: normal; }
   isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: clamp(17rem, 31vw, 25rem);
-  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  justify-self: end;
+  width: min(100%, 22rem);
+  min-height: 10rem;
   overflow: hidden;
-  border: 1px solid #5d6747;
+  border: 1px solid #c4a66a;
   border-radius: 0.85rem;
   background: var(--evergreen);
   color: var(--cream);
+  box-shadow: 0 10px 35px rgb(6 20 12 / 50%);
   text-decoration: none;
 }
 .minigolf-banner img, .minigolf-banner::after { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -352,11 +360,12 @@ address { font-style: normal; }
 .minigolf-banner::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(90deg, rgb(9 27 19 / 94%), rgb(9 27 19 / 64%) 43%, transparent 75%);
+  background: linear-gradient(90deg, rgb(9 27 19 / 96%), rgb(9 27 19 / 69%) 48%, transparent 82%);
 }
-.minigolf-banner-copy { padding: clamp(1.25rem, 5vw, 4rem); }
-.minigolf-banner-copy p { margin-bottom: 0.45rem; color: var(--amber-hover); font-weight: 750; }
-.minigolf-banner-link { display: inline-flex; gap: 0.55em; margin-top: 0.75rem; font-weight: 700; }
+.minigolf-banner-copy { padding: 1.05rem 1.2rem; }
+.minigolf-banner-copy p { margin-bottom: 0.4rem; color: var(--amber-hover); font-weight: 750; }
+.minigolf-banner-copy h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); }
+.minigolf-banner-link { display: inline-flex; gap: 0.55em; margin-top: 0.5rem; font-weight: 700; }
 .minigolf-banner:is(:hover, :focus-visible) .minigolf-banner-link { text-decoration: underline; }
 
 .section { padding-block: clamp(3.2rem, 7vw, 7.2rem); }
@@ -548,12 +557,12 @@ address { font-style: normal; }
   .nav-actions .button { padding-inline: 0.72rem; min-height: 48px; }
   .nav-actions .button span { display: none; }
   [id] { scroll-margin-top: 79px; }
-  .home-hero { min-height: 590px; align-items: end; }
+  .home-hero { min-height: 0; }
   .hero-media img { object-position: 62% 30%; }
   .hero-media::after {
     background: linear-gradient(0deg, #091c13 4%, rgb(9 28 19 / 95%) 20%, rgb(9 28 19 / 55%) 48%, rgb(9 28 19 / 6%) 77%);
   }
-  .hero-inner { padding-block: 11rem 4.4rem; }
+  .hero-inner { grid-template-columns: 1fr; gap: 1.2rem; padding-block: clamp(3.5rem, 11svh, 6rem) 3.35rem; }
   .hero-copy h1 { font-size: clamp(3.6rem, 14vw, 5.85rem); }
   .hero-copy > p { margin-block: 1.1rem 1.15rem; }
   .hero-copy .button { min-height: 46px; padding-inline: 0.85rem; }
@@ -564,8 +573,8 @@ address { font-style: normal; }
   .quick-link { min-height: 46px; padding: 0.45rem 0.35rem; gap: 0.25rem; }
   .quick-link:not(.quick-link--more) { justify-content: center; }
   .quick-link--more { grid-column: 1 / -1; padding-inline: 0.65rem; }
-  .minigolf-banner { align-items: end; }
-  .minigolf-banner::after { background: linear-gradient(90deg, rgb(9 27 19 / 94%), rgb(9 27 19 / 58%) 50%, transparent 90%); }
+  .minigolf-banner { justify-self: start; width: min(100%, 26rem); min-height: 7.5rem; }
+  .minigolf-banner-copy { padding: 0.7rem 1rem; }
   .activities-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr); gap: 0.4rem; }
   .section-heading p { font-size: 0.92rem; }
   .roll-scene { --ball-size: clamp(72px, 21vw, 145px); min-height: 136px; }
@@ -604,8 +613,7 @@ address { font-style: normal; }
 }
 
 @media (max-width: 700px) and (max-height: 650px) and (orientation: portrait) {
-  .home-hero { min-height: max(480px, calc(100svh - 64px)); }
-  .hero-inner { padding-block: 8rem 3.2rem; }
+  .hero-inner { padding-top: clamp(2rem, 6svh, 3rem); }
 }
 
 @media (max-width: 1100px) and (max-height: 520px) and (orientation: landscape) {
@@ -613,7 +621,8 @@ address { font-style: normal; }
   .utility { display: none; }
   [id] { scroll-margin-top: 73px; }
   .home-hero { min-height: calc(100svh - 58px); align-items: center; }
-  .hero-inner { padding-block: 1.25rem 2.5rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); padding-block: 1.25rem 2.5rem; }
+  .minigolf-banner { align-self: center; justify-self: end; min-height: 8rem; }
   .hero-media img { object-position: 63% 51%; }
   .hero-media::after {
     background: linear-gradient(90deg, #091c13 2%, rgb(9 28 19 / 88%) 28%, rgb(9 28 19 / 20%) 68%, transparent);
