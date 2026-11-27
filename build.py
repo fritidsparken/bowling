@@ -13,13 +13,13 @@ from site_content import (
 
 ROOT = Path(__file__).resolve().parent
 NAV = [
-    ("bowling", "Bowling"), ("dart", "Dart"), ("barnkalas", "Barnkalas"),
+    ("bowling", "Bowling"), ("barnkalas", "Barnkalas"), ("dart", "Dart"),
     ("paket", "Paket"), ("meny", "Meny"), ("kontakt", "Kontakt"),
 ]
 ACTIONS = [
     ("bowling", "Bowling", "Spela på någon av hallens 12 banor.", "bowling", "bowling"),
-    ("dart", "Dart", "Sikta på tre självräknande tavlor med riktiga pilar.", "dart", "dart"),
     ("barnkalas", "Barnkalas", "Fira med discobowling, mat och glass.", "kalas", "kalas"),
+    ("dart", "Dart", "Sikta på tre självräknande tavlor med riktiga pilar.", "dart", "dart"),
 ]
 PHOTO_ALTS = {
     "hero": "Vänner umgås vid ett bord med bowlingbanorna i bakgrunden",
