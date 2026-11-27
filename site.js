@@ -27,7 +27,11 @@ document.addEventListener("click", (event) => {
 menu.addEventListener("click", (event) => {
   if (event.target.closest("a")) setMenu(false);
 });
-window.matchMedia("(max-width: 980px)").addEventListener("change", () => setMenu(false));
+const compactNav = window.matchMedia(
+  "(max-width: 980px), (max-width: 1100px) and (max-height: 520px) and (orientation: landscape)"
+);
+compactNav.addEventListener("change", () => setMenu(false));
+window.matchMedia("(orientation: portrait)").addEventListener("change", () => setMenu(false));
 
 const openingLink = document.querySelector("[data-opening-status]");
 const schedule = openingLink?.dataset.openingStatus.split(",").map((range) => range.split("-"));

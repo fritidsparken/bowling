@@ -1,5 +1,6 @@
 """Generate the static pages served by GitHub Pages."""
 
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlencode
@@ -39,8 +40,8 @@ def external(label, href, style="outline"):
     return link(label, href, style, arrow=ARROW)
 
 
-def booking(label, kind, style="primary"):
-    return external(label, BOOKING[kind], style)
+def booking(label, kind):
+    return external(label, BOOKING[kind], "booking")
 
 
 def photo(base, name, *, priority=False, lazy=True):
@@ -83,7 +84,7 @@ def header(base, page):
           <a class="nav-extra" href="{SCORING}">Live Scoring {ARROW}</a>
         </nav>
         <div class="nav-actions">
-          {link("Boka nu", base + "boka/")}
+          {link("Boka nu", base + "boka/", "booking")}
           <button type="button" class="menu-toggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="site-nav" hidden>
             <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Meny</span>
           </button>
@@ -109,7 +110,7 @@ def footer(base):
     </footer>'''
 
 
-def document(page, title, description, body):
+def document(page, title, description, body, *, css_version, script_version):
     base = "../" if page else "./"
     return f'''<!doctype html>
 <html lang="sv">
@@ -121,8 +122,8 @@ def document(page, title, description, body):
   <meta name="theme-color" content="#10271b">
   <title>{escape(title)} | Sumpan Bowling</title>
   <link rel="icon" href="{base}assets/ball.webp" type="image/webp">
-  <link rel="stylesheet" href="{base}styles.css">
-  <script defer src="{base}site.js"></script>
+  <link rel="stylesheet" href="{base}styles.css?v={css_version}">
+  <script defer src="{base}site.js?v={script_version}"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Hoppa till innehållet</a>
@@ -145,7 +146,7 @@ def opening_status(base, css_class=""):
 
 def home(base):
     quick_links = "".join(
-        f'<a class="quick-link" href="{BOOKING[kind]}"><span>{name}</span>{ARROW}</a>'
+        f'<a class="quick-link button--booking" href="{BOOKING[kind]}"><span>{name}</span>{ARROW}</a>'
         for _, name, _, kind, _ in ACTIONS
     )
     cards = "".join(
@@ -164,7 +165,7 @@ def home(base):
           <h1>Sumpans<br>Bowling</h1>
           <p>Bowling, dart och god mat mitt i Sundbyberg.</p>
           <div class="button-row">
-            {link("Boka nu", base + "boka/")}
+            {link("Boka nu", base + "boka/", "booking")}
             {link("Se våra paket", base + "paket/", "on-dark")}
           </div>
         </div>
@@ -173,7 +174,7 @@ def home(base):
     <div class="wrap quick-wrap">
       <nav class="quick-booking" aria-label="Snabbbokning">
         <p>Boka direkt</p>{quick_links}
-        <a class="quick-link quick-link--more" href="{base}boka/"><span>Alla bokningar</span>{NEXT}</a>
+        <a class="quick-link quick-link--more button--booking" href="{base}boka/"><span>Alla bokningar</span>{NEXT}</a>
       </nav>
     </div>
     <section class="activities section wrap" id="aktiviteter" aria-labelledby="activities-title">
@@ -349,18 +350,18 @@ def packages(base):
       <div class="card-grid card-grid--packages">{"".join(cards)}
         <article class="info-card info-card--dark"><h3>Eget upplägg</h3>
           <p>Planerar ni en konferensaktivitet, en skolavslutning eller något annat för ett större sällskap? Kontakta hallen så kan ni diskutera vad som passar.</p>
-          {link("Skicka gruppförfrågan", email_link("Förfrågan om gruppevent"))}
+          {link("Skicka gruppförfrågan", email_link("Förfrågan om gruppevent"), "booking")}
           <a href="{TEL}">Ring {PHONE}</a>
         </article>
       </div>
     </section>
     <section class="section section--alt" id="mat-dryck"><div class="wrap split">
       <div><h2>Mat till gruppen</h2><p>Tacobuffé för minst 15 personer.</p><p class="feature-price">210 kr <small>per person</small></p>
-        <div class="button-row">{link("Fråga om tacobuffé", email_link("Förfrågan om tacobuffé"))}
+        <div class="button-row">{link("Fråga om tacobuffé", email_link("Förfrågan om tacobuffé"), "booking")}
           {link("Hela menyn", base + "meny/", "outline")}</div></div>
       <div><h2>Dryckespaket</h2>
         {price_rows([("En valfri dryck", "75 kr/person"), ("En valfri dryck och mousserande vin vid ankomst", "160 kr/person"), ("Två valfria drycker och mousserande vin vid ankomst", "215 kr/person")])}
-        {link("Fråga om dryckespaket", email_link("Förfrågan om dryckespaket"), "outline")}</div>
+        {link("Fråga om dryckespaket", email_link("Förfrågan om dryckespaket"), "booking")}</div>
     </div></section>'''
 
 
@@ -448,13 +449,15 @@ def booking_page(base):
       <div class="card-grid card-grid--packages">{package_links}
         <article class="info-card info-card--dark"><h3>Företag och större sällskap</h3>
           <p>Fråga om ett eget upplägg, gruppmeny eller dryckespaket.</p>
-          {link("Skicka förfrågan", email_link("Förfrågan om gruppevent"))}
+          {link("Skicka förfrågan", email_link("Förfrågan om gruppevent"), "booking")}
           <a href="{TEL}">Ring {PHONE}</a></article>
       </div>
     </div></section>'''
 
 
 def build():
+    css_version = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:12]
+    script_version = sha256((ROOT / "site.js").read_bytes()).hexdigest()[:12]
     pages = [
         ("", "Bowling, dart och event i Sundbyberg", "Boka bowling, dart, barnkalas och after work på Stationsgatan 1 i Sundbyberg.", home),
         ("bowling", "Bowling i Sundbyberg", "Boka en av tolv banor och se priser för bowling och discobowling.", bowling),
@@ -471,7 +474,10 @@ def build():
         directory = ROOT / slug
         directory.mkdir(exist_ok=True)
         (directory / "index.html").write_text(
-            document(slug, title, description, render("../" if slug else "./")),
+            document(
+                slug, title, description, render("../" if slug else "./"),
+                css_version=css_version, script_version=script_version,
+            ),
             encoding="utf-8",
         )
 
