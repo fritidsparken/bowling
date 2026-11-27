@@ -337,7 +337,24 @@ def parties(base):
         for number, (meal, cost) in enumerate(PARTIES, start=1)
     )
     return f'''{page_intro(base, "Barnkalas", "Födelsedagsfirande med discobowling, mat och glass. Från 6 barn, rekommenderad ålder från 7 år.", "kalas", booking("Boka barnkalas", "kalas"))}
-    <section class="section wrap"><h2>Välj kalaspaket</h2><div class="card-grid">{cards}</div></section>
+    <section class="section wrap">
+      <div class="party-heading">
+        <h2>Välj kalaspaket</h2>
+        <div class="strikey">
+          <div class="strikey-picture" aria-hidden="true">
+            <img src="{base}assets/strikey.webp" alt="" width="280" height="414" decoding="async">
+            <span class="strikey-confetti"></span>
+            <span class="strikey-strike">Strike!</span>
+          </div>
+          <div>
+            <h3>Säg hej till Strikey!</h3>
+            <button class="strikey-play" type="button" data-strikey-play hidden>Dansa, Strikey!</button>
+            <span class="visually-hidden" role="status" data-strikey-status></span>
+          </div>
+        </div>
+      </div>
+      <div class="card-grid">{cards}</div>
+    </section>
     <section class="section section--alt"><div class="wrap split">
       <div><h2>Så går kalaset till</h2><ol class="steps">
         <li><strong>Boka för antalet ni vill bjuda.</strong> Välj en kalastid i Meriq.</li>

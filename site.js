@@ -121,6 +121,26 @@ if (openingLink) {
 const scene = document.querySelector("[data-roll-scene]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const strikeyPlay = document.querySelector("[data-strikey-play]");
+if (strikeyPlay) {
+  const strikey = strikeyPlay.closest(".strikey");
+  const status = strikey.querySelector("[data-strikey-status]");
+  let reset;
+
+  strikeyPlay.hidden = false;
+  strikeyPlay.addEventListener("click", () => {
+    if (reset) return;
+
+    strikey.setAttribute("data-dancing", "");
+    status.textContent = "Strike!";
+    reset = window.setTimeout(() => {
+      strikey.removeAttribute("data-dancing");
+      status.textContent = "";
+      reset = undefined;
+    }, 1200);
+  });
+}
+
 if (scene) {
   const ball = scene.querySelector(".roll-ball");
   let frame = 0;

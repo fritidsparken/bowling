@@ -30,6 +30,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus-visible { outline: 3px solid #a15a00; outline-offset: 4px; }
 :is(.site-header, .home-hero, .quick-booking, .food-feature, .subhero, .site-footer) :focus-visible {
   outline-color: var(--amber);
@@ -417,6 +418,85 @@ address { font-style: normal; }
 .table-scroll + p, .section p + .callout, .section .callout + .button { margin-top: 1.15rem; }
 
 .card-grid, .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.85rem, 2vw, 1.35rem); }
+.party-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.3rem 2rem; }
+.party-heading + .card-grid { margin-top: 1.25rem; }
+.strikey {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.15rem);
+  max-width: 100%;
+  padding: 0.45rem clamp(0.75rem, 2vw, 1.25rem) 0.45rem 0.45rem;
+  border: 1px solid #a7c9df;
+  border-radius: 0.85rem;
+  background: #e7f4ff;
+  color: #17344c;
+}
+.strikey h3 { font-size: clamp(1.2rem, 3vw, 1.65rem); letter-spacing: -0.025em; }
+.strikey-picture {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(5.4rem, 14vw, 8.5rem);
+  min-height: 7.1rem;
+  overflow: hidden;
+  border-radius: 0.55rem;
+  background: #fff;
+}
+.strikey-picture img { width: auto; height: clamp(5.9rem, 12vw, 7.8rem); margin: 0.3rem; transform-origin: 50% 85%; }
+.strikey-play {
+  min-height: 44px;
+  margin-top: 0.48rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #6f9dbb;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #17344c;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+.strikey-play:hover, .strikey-play:focus-visible { background: #17344c; color: #fff; }
+.strikey-play::after { content: ""; position: absolute; inset: 0; border-radius: 0.85rem; }
+.strikey-confetti, .strikey-strike { position: absolute; opacity: 0; pointer-events: none; }
+.strikey-confetti {
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 22%, #fbc444 0 3px, transparent 4px),
+    radial-gradient(circle at 26% 48%, #e85171 0 3px, transparent 4px),
+    radial-gradient(circle at 76% 13%, #4c9ee1 0 3px, transparent 4px),
+    radial-gradient(circle at 88% 37%, #fbc444 0 4px, transparent 5px),
+    radial-gradient(circle at 16% 78%, #4c9ee1 0 3px, transparent 4px),
+    radial-gradient(circle at 89% 77%, #e85171 0 3px, transparent 4px);
+}
+.strikey-strike {
+  inset: auto 0.25rem 0.35rem auto;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.35rem;
+  background: #ffd269;
+  color: #17344c;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.strikey[data-dancing] :is(.strikey-confetti, .strikey-strike) { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .strikey[data-dancing] img { animation: strikey-dance 1050ms ease-in-out; }
+  .strikey[data-dancing] :is(.strikey-confetti, .strikey-strike) { animation: strikey-celebration 1200ms ease-out both; }
+
+  @keyframes strikey-dance {
+    0%, 100% { transform: none; }
+    20%, 64% { transform: translateY(-0.46rem) rotate(-12deg); }
+    40%, 82% { transform: translateY(-0.27rem) rotate(11deg); }
+  }
+
+  @keyframes strikey-celebration {
+    0% { opacity: 0; transform: scale(0.75); }
+    22%, 80% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.04); }
+  }
+}
+
 .card-grid--packages, .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .menu-grid { align-items: start; }
 .info-card {
